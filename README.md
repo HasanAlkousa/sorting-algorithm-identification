@@ -23,6 +23,11 @@ The course gave each student a test program with three hidden sorting algorithms
 | 10,000 | 64.24 | 0.036 | 127.3 |
 | 100,000 | 6,239 | 0.349 | 12,585 |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/insertion-sort-dark.png">
+  <img alt="Log-log chart for Insertion Sort: random and descending input grow about 100 times for every ten times more elements, ascending input about 10 times" src="docs/insertion-sort-light.png" width="640">
+</picture>
+
 Random and descending data grow about ×100 for every ten times more elements, which is O(n²). Already sorted data takes almost no time and grows about ×10, which is O(n). Descending data is the worst case, because every element has to be moved all the way to the front. This is the typical pattern of Insertion Sort.
 
 ### Algorithm 2: Quick Sort
@@ -32,6 +37,11 @@ Random and descending data grow about ×100 for every ten times more elements, w
 | 1,000 | 0.118 | 0.847 | 0.834 |
 | 10,000 | 1.286 | 81.77 | 78.37 |
 | 100,000 | 15.62 | 8,313 | 8,278 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/quick-sort-dark.png">
+  <img alt="Log-log chart for Quick Sort: random input grows about 12 times for every ten times more elements, ascending and descending input about 100 times" src="docs/quick-sort-light.png" width="640">
+</picture>
 
 Random data grows about ×11–12, which is O(n log n). Sorted data, in both directions, grows about ×100, which is O(n²). This fits Quick Sort with a fixed pivot position, such as the first or the last element: on sorted data every split is as uneven as possible.
 
@@ -49,6 +59,11 @@ In the first round, with the same kind of files as above, the times looked like 
 | [0, 100,000) | 12.14 |
 | [0, 1,000,000) | 16.84 |
 | [0, 10,000,000) | 17.43 |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/value-range-dark.png">
+  <img alt="Chart of algorithm 3: the time falls from 13.18 ms for the first file to 1.28 ms, then rises to 17.43 ms as the value range grows to ten million" src="docs/value-range-light.png" width="640">
+</picture>
 
 With the same number of elements, the time grew from 1.28 ms to 17.43 ms as the values got larger. A comparison sort such as Merge Sort would not react to that, so the algorithm works with the values themselves. In the report I concluded that it is Counting Sort, which runs in O(n + k), where k is the size of the range.
 
